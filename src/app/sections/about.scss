@@ -1,0 +1,131 @@
+.about {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.lead {
+  margin: 0;
+  max-width: 40ch;
+  font: 500 clamp(1.25rem, 2.2vw, 1.6rem) / 1.4 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.facts-list {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 1.25rem 2.5rem;
+  margin: 2rem 0 0;
+
+  dt {
+    font: 0.72rem/1 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  dd {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin: 0;
+  }
+
+  dd:has(app-icon) { flex-direction: row; align-items: center; gap: 0.35rem; }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--line);
+
+  li {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.4rem 1.1rem;
+    background: var(--surface);
+  }
+
+  strong {
+    font: 700 2.4rem/1 var(--font-display);
+    letter-spacing: -0.03em;
+  }
+
+  span { font-size: 0.82rem; color: var(--muted); }
+}
+
+.sub {
+  margin: 4rem 0 1.25rem;
+  font: 600 1.1rem/1 var(--font-display);
+}
+
+.stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack__item {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color var(--t-fast), transform var(--t-fast);
+
+  &:hover { border-color: color-mix(in oklab, var(--text) 25%, var(--line)); transform: translateY(-2px); }
+
+  &.is-featured { border-color: color-mix(in oklab, var(--accent) 45%, var(--line)); }
+}
+
+.stack__name { font-weight: 600; }
+
+.stack__cat {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.stack__level {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 3px;
+
+  i {
+    width: 14px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--line);
+
+    &.on { background: var(--mint); }
+  }
+}
+
+@media (max-width: 900px) {
+  .about { grid-template-columns: 1fr; }
+  .facts-list { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+  .stats strong { font-size: 1.9rem; }
+}

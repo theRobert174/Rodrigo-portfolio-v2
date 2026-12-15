@@ -1,0 +1,154 @@
+<section id="proyectos" class="section container" aria-labelledby="proj-title">
+  <header class="section__head section__head--row" appReveal>
+    <div>
+      <p class="eyebrow mono">03</p>
+      <h2 id="proj-title">{{ 'projTitle' | ui: lang() }}</h2>
+    </div>
+    <div class="filters" role="group" [attr.aria-label]="'projTitle' | ui: lang()">
+      @for (f of filters; track f.id) {
+        <button type="button" class="filter" [attr.aria-pressed]="filter() === f.id" (click)="filter.set(f.id)">
+          {{ f.key | ui: lang() }} <span class="mono muted">{{ counts[f.id] }}</span>
+        </button>
+      }
+    </div>
+  </header>
+
+  <ul class="grid">
+    @for (p of visible(); track p.slug) {
+      <li class="card" [class.card--private]="p.kind === 'private'" appReveal>
+        <button type="button" class="card__media" (click)="open(p)" [attr.aria-label]="('projCase' | ui: lang()) + ': ' + p.name">
+          @if (p.kind === 'live') {
+            @if (p.thumb) {
+              <img [ngSrc]="p.thumb" fill [priority]="eager" sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 33vw" [alt]="''" />
+            } @else {
+              <app-placeholder [mark]="p.name" label="thumbnail · 1200 × 750" />
+            }
+          } @else {
+            @if (p.shots[0]?.src; as cover) {
+              <img [ngSrc]="cover" fill [priority]="eager" sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 33vw" [alt]="''" />
+              <span class="count mono" aria-hidden="true">{{ p.shots.length }} {{ 'shots' | ui: lang() }}</span>
+            } @else {
+              <app-placeholder variant="shot" [mark]="p.name" [label]="p.shots.length + ' ' + ('shots' | ui: lang())" />
+            }
+            <span class="lock" aria-hidden="true"><app-icon name="lock" [size]="14" /></span>
+          }
+        </button>
+
+        <div class="card__body">
+          <div class="card__meta">
+            @if (p.kind === 'live') {
+              <span class="tag tag--live mono"><i aria-hidden="true"></i>{{ 'projLiveTag' | ui: lang() }}</span>
+            } @else {
+              <span class="tag mono">{{ 'projPrivateTag' | ui: lang() }}</span>
+            }
+            <span class="mono muted">{{ p.platform }}@if (p.year) { · {{ p.year }}}</span>
+          </div>
+
+          <h3>{{ p.name }}</h3>
+          <p class="card__summary">{{ p.summary | t: lang() }}</p>
+
+          <ul class="chips" aria-label="Tech">
+            @for (t of p.stack; track t) {
+              <li class="chip chip--sm">{{ t }}</li>
+            }
+          </ul>
+
+          <div class="card__actions">
+            @if (p.kind === 'live') {
+              <a class="btn btn--primary btn--sm" [href]="p.url" target="_blank" rel="noopener">
+                {{ 'projSeeLive' | ui: lang() }} <app-icon name="external" [size]="14" />
+              </a>
+            }
+            <button type="button" class="btn btn--ghost btn--sm" (click)="open(p)">{{ 'projCase' | ui: lang() }}</button>
+            <app-pending [items]="p.pending" />
+          </div>
+        </div>
+      </li>
+    }
+  </ul>
+</section>
+
+@defer (when selected()) {
+  <app-modal [open]="!!selected()" [label]="selected()?.name ?? ''" [wide]="true" (closed)="close()">
+    @if (selected(); as p) {
+      <article class="case">
+        <header class="case__head">
+          <div class="card__meta">
+            @if (p.kind === 'live') {
+              <span class="tag tag--live mono"><i aria-hidden="true"></i>{{ 'projLiveTag' | ui: lang() }}</span>
+            } @else {
+              <span class="tag mono">{{ 'projPrivateTag' | ui: lang() }}</span>
+            }
+            <span class="mono muted">{{ p.platform }}@if (p.year) { · {{ p.year }}}</span>
+            <app-pending [items]="p.pending" />
+          </div>
+          <h2>{{ p.name }}</h2>
+          <p class="case__summary">{{ p.summary | t: lang() }}</p>
+        </header>
+
+        @if (p.kind === 'live') {
+          <div class="case__media">
+            @if (p.thumb) {
+              <img [ngSrc]="p.thumb" fill priority sizes="(max-width: 1040px) 100vw, 80vw" [alt]="p.name" />
+            } @else {
+              <app-placeholder [mark]="p.name" label="thumbnail · 1200 × 750" />
+            }
+          </div>
+        } @else {
+          <app-gallery [shots]="p.shots" [name]="p.name" />
+          <p class="case__note"><app-icon name="lock" [size]="14" /> {{ 'projPrivateNote' | ui: lang() }}</p>
+        }
+
+        <dl class="case__facts">
+          @if (p.kind === 'private') {
+            <div>
+              <dt>{{ 'projCompany' | ui: lang() }}</dt>
+              <dd>{{ p.company | t: lang() }}</dd>
+            </div>
+          }
+          @if (p.role) {
+            <div>
+              <dt>{{ 'projRole' | ui: lang() }}</dt>
+              <dd>{{ p.role | t: lang() }}</dd>
+            </div>
+          }
+          @if (p.problem) {
+            <div class="wide">
+              <dt>{{ 'projProblem' | ui: lang() }}</dt>
+              <dd>{{ p.problem | t: lang() }}</dd>
+            </div>
+          }
+          @if (p.kind === 'private' && p.impact) {
+            <div class="wide">
+              <dt>{{ 'projImpact' | ui: lang() }}</dt>
+              <dd>{{ p.impact | t: lang() }}</dd>
+            </div>
+          }
+          <div class="wide">
+            <dt>{{ 'projStack' | ui: lang() }}</dt>
+            <dd>
+              <ul class="chips">
+                @for (t of p.stack; track t) {
+                  <li class="chip chip--sm">{{ t }}</li>
+                }
+              </ul>
+            </dd>
+          </div>
+        </dl>
+
+        @if (p.kind === 'live') {
+          <div class="card__actions">
+            <a class="btn btn--primary" [href]="p.url" target="_blank" rel="noopener">
+              {{ hosts[p.slug] }} <app-icon name="external" [size]="15" />
+            </a>
+            @if (p.repo) {
+              <a class="btn btn--ghost" [href]="p.repo" target="_blank" rel="noopener">
+                <app-icon name="github" [size]="16" /> {{ 'projRepo' | ui: lang() }}
+              </a>
+            }
+          </div>
+        }
+      </article>
+    }
+  </app-modal>
+}

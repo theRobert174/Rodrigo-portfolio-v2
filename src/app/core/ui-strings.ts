@@ -1,0 +1,108 @@
+import { b } from '../content/types';
+
+/** Textos fijos de la interfaz (no son contenido personal). */
+export const UI = {
+  skip: b('Saltar al contenido', 'Skip to content'),
+  navAbout: b('Sobre mí', 'About'),
+  navExperience: b('Experiencia', 'Experience'),
+  navProjects: b('Proyectos', 'Projects'),
+  navEducation: b('Formación', 'Education'),
+  navCertificates: b('Certificados', 'Certificates'),
+  navContact: b('Contacto', 'Contact'),
+  menu: b('Menú', 'Menu'),
+  closeMenu: b('Cerrar menú', 'Close menu'),
+  switchLang: b('Switch to English', 'Cambiar a español'),
+  themeToLight: b('Cambiar a modo claro', 'Switch to light mode'),
+  themeToDark: b('Cambiar a modo oscuro', 'Switch to dark mode'),
+  close: b('Cerrar', 'Close'),
+  pending: b('Por completar', 'To be completed'),
+  soon: b('Pronto', 'Soon'),
+
+  heroSeeProjects: b('Ver proyectos', 'See projects'),
+  heroContact: b('Contactar', 'Get in touch'),
+  heroCv: b('Descargar CV', 'Download CV'),
+
+  aboutTitle: b('Sobre mí', 'About me'),
+  aboutYears: b('años de experiencia', 'years of experience'),
+  aboutProjects: b('proyectos', 'projects'),
+  aboutCerts: b('certificados', 'certificates'),
+  aboutLocation: b('Ubicación', 'Location'),
+  aboutModality: b('Modalidad', 'Work mode'),
+  aboutLanguages: b('Idiomas', 'Languages'),
+  stackTitle: b('Stack', 'Stack'),
+  levelAdvanced: b('Avanzado', 'Advanced'),
+  levelIntermediate: b('Intermedio', 'Intermediate'),
+  levelBasic: b('Básico', 'Basic'),
+  yearsShort: b('años', 'yrs'),
+
+  expTitle: b('Experiencia', 'Experience'),
+  expPresent: b('Actual', 'Present'),
+
+  projTitle: b('Proyectos', 'Projects'),
+  projAll: b('Todos', 'All'),
+  projLive: b('En línea', 'Live'),
+  projPrivate: b('De empresa', 'Company work'),
+  projLiveTag: b('En vivo', 'Live'),
+  projPrivateTag: b('Privado · empresa', 'Private · company'),
+  projSeeLive: b('Ver en vivo', 'View live'),
+  projCase: b('Ver detalle', 'View details'),
+  projProblem: b('Qué resuelve', 'What it solves'),
+  projRole: b('Mi papel', 'My role'),
+  projImpact: b('Resultado', 'Outcome'),
+  projStack: b('Tecnologías', 'Tech'),
+  projRepo: b('Repositorio', 'Repository'),
+  projCompany: b('Empresa', 'Company'),
+  projPrivateNote: b(
+    'Proyecto confidencial: solo se muestran capturas con datos ficticios.',
+    'Confidential project: screenshots use fictitious data only.',
+  ),
+  galleryPrev: b('Captura anterior', 'Previous screenshot'),
+  galleryNext: b('Captura siguiente', 'Next screenshot'),
+  galleryOf: b('de', 'of'),
+  shots: b('capturas', 'screenshots'),
+
+  eduTitle: b('Formación', 'Education'),
+
+  certTitle: b('Certificados', 'Certificates'),
+  certDone: b('Completado', 'Completed'),
+  certProgress: b('En curso', 'In progress'),
+  certVerify: b('Verificar en Udemy', 'Verify on Udemy'),
+  certView: b('Ver certificado', 'View certificate'),
+  certHours: b('horas', 'hours'),
+  certInstructor: b('Instructor', 'Instructor'),
+
+  contactTitle: b('Contacto', 'Contact'),
+  formName: b('Nombre', 'Name'),
+  formEmail: b('Correo', 'Email'),
+  formReason: b('Motivo', 'Reason'),
+  formReasonJob: b('Oferta de empleo', 'Job opportunity'),
+  formReasonProject: b('Proyecto freelance', 'Freelance project'),
+  formReasonOther: b('Otro', 'Other'),
+  formMessage: b('Mensaje', 'Message'),
+  formSend: b('Enviar mensaje', 'Send message'),
+  formRequired: b('Este campo es obligatorio.', 'This field is required.'),
+  formBadEmail: b('Escribe un correo válido.', 'Enter a valid email.'),
+  formShort: b('Cuéntame un poco más (mínimo 20 caracteres).', 'Tell me a bit more (at least 20 characters).'),
+  formOpened: b(
+    'Se abrió tu programa de correo con el mensaje listo para enviar.',
+    'Your email app opened with the message ready to send.',
+  ),
+  copy: b('Copiar correo', 'Copy email'),
+  copied: b('Copiado', 'Copied'),
+
+  footerBuilt: b('Hecho con Angular', 'Built with Angular'),
+  footerHow: b('Cómo está hecho este sitio', 'How this site is built'),
+  footerTop: b('Volver arriba', 'Back to top'),
+  howIntro: b(
+    'Este sitio es en sí un proyecto: lo construí desde cero para mostrar cómo trabajo en Angular.',
+    'This site is a project in itself: I built it from scratch to show how I work with Angular.',
+  ),
+  howLighthouse: b('Puntuación de Lighthouse', 'Lighthouse score'),
+
+  metaDescription: b(
+    'Portafolio de Rodrigo Martinez, desarrollador Front-end Angular: experiencia, proyectos, formación y certificados.',
+    'Portfolio of Rodrigo Martinez, Angular front-end developer: experience, projects, education and certificates.',
+  ),
+} as const;
+
+export type UiKey = keyof typeof UI;

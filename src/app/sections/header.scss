@@ -1,0 +1,179 @@
+:host {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+}
+
+/*
+ * El fondo difuminado va en un pseudo-elemento y no en :host: un `backdrop-filter`
+ * en el padre convierte al header en el bloque contenedor de sus hijos `position: fixed`,
+ * y el menú móvil quedaba atrapado en los 68 px del header (sin fondo, encimado).
+ */
+:host::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-bottom: 1px solid transparent;
+  transition: background var(--t-fast), border-color var(--t-fast);
+}
+
+:host(.is-scrolled)::before {
+  background: color-mix(in oklab, var(--bg) 82%, transparent);
+  backdrop-filter: blur(12px) saturate(1.2);
+  border-bottom-color: var(--line);
+}
+
+:host(.is-menu-open)::before {
+  background: var(--bg);
+  border-bottom-color: var(--line);
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: var(--radius-sm);
+  z-index: 60;
+  &:focus { top: 0.75rem; }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: var(--header-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font: 600 1rem/1 var(--font-display);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.55rem;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.8rem;
+  letter-spacing: -0.02em;
+}
+
+.brand__dot { color: var(--accent); }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-left: auto;
+
+  ul {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  ul a {
+    position: relative;
+    display: block;
+    padding: 0.5rem 0.7rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    border-radius: var(--radius-sm);
+    transition: color var(--t-fast);
+
+    &:hover { color: var(--text); }
+
+    &.is-active {
+      color: var(--text);
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0.7rem;
+        right: 0.7rem;
+        bottom: 0.15rem;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--accent);
+      }
+    }
+  }
+}
+
+.nav__cta { padding: 0.55rem 1rem; font-size: 0.9rem; }
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.lang {
+  display: inline-flex;
+  gap: 0.3rem;
+  padding: 0.5rem 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+
+  .is-on { color: var(--text); font-weight: 600; }
+  &:hover { background: var(--surface-2); }
+}
+
+.menu-btn { display: none; }
+
+@media (max-width: 900px) {
+  .menu-btn { display: inline-grid; }
+  .tools { margin-left: auto; }
+
+  .nav {
+    position: fixed;
+    inset: var(--header-h) 0 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 1.5rem;
+    padding: 2rem 1.25rem;
+    background: var(--bg);
+    margin: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity var(--t-fast), visibility var(--t-fast);
+
+    &.is-open { visibility: visible; opacity: 1; }
+
+    ul { flex-direction: column; }
+
+    ul a {
+      font: 500 1.6rem/1.2 var(--font-display);
+      padding: 0.75rem 0;
+      color: var(--text);
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+
+      &.is-active::after { display: none; }
+      &.is-active { color: var(--accent); }
+    }
+  }
+
+  .nav__cta { align-self: flex-start; font-size: 1rem; padding: 0.8rem 1.4rem; }
+}
