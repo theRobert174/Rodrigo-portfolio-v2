@@ -17,20 +17,19 @@ import { UiPipe } from '../core/i18n.pipes';
     .pending {
       display: inline-flex;
       align-items: center;
-      gap: 0.35em;
-      font: 500 0.7rem/1 var(--font-mono);
-      letter-spacing: 0.02em;
+      gap: 0.375rem;
+      font: 500 0.75rem/1 var(--font-mono);
       color: var(--warn);
       border: 1px dashed currentColor;
-      border-radius: 999px;
-      padding: 0.3em 0.65em;
+      border-radius: 6px;
+      padding: 0.25rem 0.5rem;
       white-space: nowrap;
       cursor: help;
     }
     .pending::before {
       content: '';
-      width: 0.45em;
-      height: 0.45em;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: currentColor;
     }

@@ -26,10 +26,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       width: 100%;
       overflow: hidden;
       border-radius: inherit;
-      background:
-        radial-gradient(120% 90% at 85% 0%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 60%),
-        radial-gradient(90% 80% at 0% 100%, color-mix(in oklab, var(--mint) 14%, transparent), transparent 60%),
-        var(--surface-2);
+      background: var(--surface-2);
       color: var(--muted);
     }
     .ph__grid {
@@ -40,7 +37,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
         linear-gradient(90deg, var(--line) 1px, transparent 1px);
       background-size: 28px 28px;
       mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 75%);
-      opacity: 0.7;
+      opacity: 0.4;
     }
     .ph__mark {
       position: relative;
@@ -52,8 +49,8 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
     .ph__label {
       position: absolute;
       left: 0.75rem;
-      bottom: 0.6rem;
-      font: 0.68rem/1 var(--font-mono);
+      bottom: 0.75rem;
+      font: 0.75rem/1 var(--font-mono);
       opacity: 0.85;
     }
     :host(.ph--photo) {

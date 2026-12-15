@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, afterNextRender, computed, inject, signal } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
+import { NgOptimizedImage, SlicePipe } from '@angular/common';
 import { PROJECTS } from '../content/content';
 import { Project } from '../content/types';
 import { hashModal } from '../core/hash-modal';
@@ -16,7 +16,7 @@ type Filter = 'all' | 'live' | 'private';
 
 @Component({
   selector: 'app-projects',
-  imports: [TranslatePipe, UiPipe, Gallery, Icon, Modal, Pending, Placeholder, Reveal, NgOptimizedImage],
+  imports: [TranslatePipe, UiPipe, Gallery, Icon, Modal, Pending, Placeholder, Reveal, NgOptimizedImage, SlicePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './projects.html',
   styleUrl: './projects.scss',

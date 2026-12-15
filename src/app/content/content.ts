@@ -20,16 +20,16 @@ export const PROFILE: Profile = {
   name: 'Rodrigo Martinez',
   headline: b('Desarrollador Front-end Angular', 'Angular Front-end Developer'),
   tagline: b(
-    'Construyo interfaces rápidas y fáciles de mantener.',
-    'I build fast, maintainable interfaces.',
+    'Hago paneles administrativos, portales de cliente y tiendas en línea con Angular, y llevo apps viejas a la versión actual',
+    'I build admin dashboards, customer portals and online stores in Angular, and bring older apps up to the current version',
   ),
   location: b('Guadalupe, México', 'Guadalupe, Mexico'),
   availability: b('Abierto a empleo', 'Open to job opportunities'),
   modality: b('Remoto', 'Remote'),
   yearsOfExperience: 2,
   bio: b(
-    'Desarrollador Angular abierto a experimentar nuevos stacks y aportar valor a proyectos.',
-    'Angular developer open to exploring new stacks and adding value to projects.',
+    'Desarrollador Angular. He construido un ERP interno y un portal de clientes, y estoy abierto a experimentar con otros stacks.',
+    "Angular developer. I've built an internal ERP and a customer portal, and I'm open to exploring other stacks.",
   ),
   languages: [
     { name: b('Español', 'Spanish'), level: b('Nativo', 'Native') },
@@ -92,8 +92,8 @@ export const PROJECTS: Project[] = [
     role: b('Desarrollo completo', 'End-to-end development'),
     year: '2023',
     problem: b(
-      'Digitaliza el proceso de venta de libros de un local con esta web destinada a ser usada como punto de venta.',
-      "Digitizes a bookstore's sales process with a web app built to be used as a point of sale.",
+      'Web que funciona como punto de venta de una librería física y digitaliza su proceso de venta.',
+      'A web app that works as the point of sale for a brick-and-mortar bookstore and digitizes its sales process.',
     ),
     thumb: 'thumbnails/lsr-store.png',
   },
@@ -108,8 +108,8 @@ export const PROJECTS: Project[] = [
       'Enterprise platform template migrated from Angular 11 to Angular 21.',
     ),
     problem: b(
-      'Una migración compleja, con varios años de versiones de diferencia: mejores prácticas actualizadas y refactorizaciones.',
-      'A complex migration across several years of versions, with updated best practices and refactoring.',
+      'Diez versiones mayores de diferencia, con refactorización del código y adopción de las prácticas actuales del framework.',
+      'Ten major versions apart, with code refactoring and adoption of current framework practices.',
     ),
     role: b('Refactorización y desarrollo completo', 'Refactoring and end-to-end development'),
     stack: ['Angular 21', 'TypeScript 5', 'Tailwind 4', 'Carbon Design System'],
@@ -206,8 +206,8 @@ export const CERTIFICATES: Certificate[] = [
     year: '2024',
     status: 'done',
     learned: b(
-      'Curso completo de TypeScript: tipado, genéricos y patrones para proyectos reales.',
-      'Complete TypeScript course: typing, generics and patterns for real-world projects.',
+      'Tipado, genéricos y patrones de TypeScript aplicados a proyectos.',
+      'TypeScript typing, generics and patterns applied to projects.',
     ),
     hours: 9,
     verifyUrl: 'https://www.udemy.com/certificate/UC-8af73920-ba9e-4ca4-a0ec-f52bd44c74ac',
@@ -266,8 +266,8 @@ export const CERTIFICATES: Certificate[] = [
     status: 'progress',
     hours: 46,
     learned: b(
-      'Context API, MERN, Hooks, Firestore, JWT, Testing, Autenticaciones, Despliegues, AI, CRUD, Logs, MUI, Multiple Routers',
-      'Context API, MERN, Hooks, Firestore, JWT, Testing, Authentication, Deployments, AI, CRUD, Logs, MUI, Multiple Routers',
+      'Context API, MERN, Hooks, Firestore, JWT, pruebas, autenticación, despliegues, IA, CRUD, logs, MUI, múltiples routers',
+      'Context API, MERN, Hooks, Firestore, JWT, testing, authentication, deployments, AI, CRUD, logging, MUI, multiple routers',
     ),
     year: '2027',
   },
@@ -279,7 +279,7 @@ export const CONTACT: Contact = {
     { kind: 'email', label: 'contact@rodrigomartinez.dev', href: 'mailto:contact@rodrigomartinez.dev' },
     { kind: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/rodrigo-antonio-martinez-macias/'},
     { kind: 'github', label: 'GitHub', href: 'https://github.com/theRobert174' },
-    { kind: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/525645496413?text=Hola%2C%20me%20gustar%C3%ADa%20ponerme%20en%20contacto%20a%20cerca%20de%20...' },
+    { kind: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/525645496413?text=Hola%2C%20me%20gustar%C3%ADa%20ponerme%20en%20contacto%20acerca%20de%20...' },
   ],
   invite: b(
     '¿Tienes un proyecto o una vacante? Escríbeme.',

@@ -41,23 +41,23 @@ import { Reveal } from '../ui/reveal';
       grid-template-columns: 9rem 1fr auto;
       align-items: start;
       gap: 1.25rem;
-      padding: 1.5rem 1.4rem;
+      padding: 1.5rem;
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: var(--surface);
     }
-    .study__years { font-size: 0.8rem; color: var(--muted); padding-top: 0.3rem; }
-    h3 { margin: 0; font: 600 1.2rem/1.3 var(--font-display); }
-    p { margin: 0.4rem 0 0; }
+    .study__years { font-size: 0.8125rem; color: var(--muted); padding-top: 0.25rem; font-variant-numeric: tabular-nums; }
+    h3 { margin: 0; font: 500 1.25rem/1.3 var(--font-display); }
+    p { margin: 0.5rem 0 0; }
     .study__status {
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       color: var(--mint);
       border: 1px solid color-mix(in oklab, var(--mint) 40%, transparent);
-      border-radius: 999px;
-      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      padding: 0.25rem 0.5rem;
     }
     @media (max-width: 640px) {
-      .study { grid-template-columns: 1fr; gap: 0.6rem; }
+      .study { grid-template-columns: 1fr; gap: 0.5rem; }
       .study__status { justify-self: start; }
     }
   `,

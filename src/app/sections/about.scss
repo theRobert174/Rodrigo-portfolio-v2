@@ -8,8 +8,7 @@
 .lead {
   margin: 0;
   max-width: 40ch;
-  font: 500 clamp(1.25rem, 2.2vw, 1.6rem) / 1.4 var(--font-display);
-  letter-spacing: -0.01em;
+  font: 500 clamp(1.25rem, 2.2vw, 1.5rem) / 1.4 var(--font-display);
 }
 
 .facts-list {
@@ -20,9 +19,7 @@
   margin: 2rem 0 0;
 
   dt {
-    font: 0.72rem/1 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font: 0.8125rem/1 var(--font-body);
     color: var(--muted);
     margin-bottom: 0.5rem;
   }
@@ -30,11 +27,11 @@
   dd {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 0.25rem;
     margin: 0;
   }
 
-  dd:has(app-icon) { flex-direction: row; align-items: center; gap: 0.35rem; }
+  dd:has(app-icon) { flex-direction: row; align-items: center; gap: 0.5rem; }
 }
 
 .stats {
@@ -51,22 +48,23 @@
 
   li {
     display: grid;
-    gap: 0.35rem;
-    padding: 1.4rem 1.1rem;
+    gap: 0.5rem;
+    padding: 1.5rem 1.25rem;
     background: var(--surface);
   }
 
   strong {
-    font: 700 2.4rem/1 var(--font-display);
-    letter-spacing: -0.03em;
+    font: 500 2.5rem/1 var(--font-display);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
   }
 
-  span { font-size: 0.82rem; color: var(--muted); }
+  span { font-size: 0.8125rem; color: var(--muted); }
 }
 
 .sub {
   margin: 4rem 0 1.25rem;
-  font: 600 1.1rem/1 var(--font-display);
+  font: 500 1.125rem/1 var(--font-display);
 }
 
 .stack {
@@ -80,30 +78,30 @@
 
 .stack__item {
   display: grid;
-  gap: 0.6rem;
-  padding: 1rem 1.1rem;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  transition: border-color var(--t-fast), transform var(--t-fast);
+  transition: border-color var(--t-fast);
 
-  &:hover { border-color: color-mix(in oklab, var(--text) 25%, var(--line)); transform: translateY(-2px); }
+  &:hover { border-color: color-mix(in oklab, var(--text) 25%, var(--line)); }
 
-  &.is-featured { border-color: color-mix(in oklab, var(--accent) 45%, var(--line)); }
+  &.is-featured { border-color: color-mix(in oklab, var(--text) 22%, var(--line)); }
 }
 
-.stack__name { font-weight: 600; }
+.stack__name { font-weight: 500; }
 
 .stack__cat {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
 .stack__level {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  font-size: 0.72rem;
+  gap: 0.5rem;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
@@ -127,5 +125,5 @@
 }
 
 @media (max-width: 480px) {
-  .stats strong { font-size: 1.9rem; }
+  .stats strong { font-size: 2rem; }
 }

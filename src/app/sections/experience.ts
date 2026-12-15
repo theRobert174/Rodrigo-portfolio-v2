@@ -87,9 +87,10 @@ import { Reveal } from '../ui/reveal';
     .job__when {
       display: grid;
       align-content: start;
-      gap: 0.3rem;
-      padding-top: 1.45rem;
-      font-size: 0.78rem;
+      gap: 0.25rem;
+      padding-top: 1.5rem;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
       text-align: right;
     }
     .job__node {
@@ -104,16 +105,16 @@ import { Reveal } from '../ui/reveal';
     }
     .job:first-child .job__node { background: var(--accent); }
     .job__body {
-      padding: 1.25rem 1.4rem;
+      padding: 1.25rem 1.5rem;
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: var(--surface);
       margin-bottom: 1rem;
     }
-    h3 { margin: 0; font: 600 1.2rem/1.25 var(--font-display); }
-    .job__company { margin: 0.35rem 0 0; font-size: 0.92rem; }
-    .job__summary { margin: 0.9rem 0 0; color: var(--muted); }
-    .job__wins { margin: 0.9rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+    h3 { margin: 0; font: 500 1.25rem/1.25 var(--font-display); }
+    .job__company { margin: 0.25rem 0 0; font-size: 0.9375rem; }
+    .job__summary { margin: 0.75rem 0 0; color: var(--muted); }
+    .job__wins { margin: 0.75rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.5rem; }
     .job__wins li::marker { color: var(--accent); }
     .job__foot {
       display: flex;

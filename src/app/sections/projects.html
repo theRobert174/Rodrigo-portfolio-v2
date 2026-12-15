@@ -17,6 +17,8 @@
     @for (p of visible(); track p.slug) {
       <li class="card" [class.card--private]="p.kind === 'private'" appReveal>
         <button type="button" class="card__media" (click)="open(p)" [attr.aria-label]="('projCase' | ui: lang()) + ': ' + p.name">
+          <span class="card__chrome mono" aria-hidden="true"><i></i><i></i><i></i>@if (p.kind === 'live' && p.url) {<span>{{ p.url | slice: 8 }}</span>}</span>
+          <span class="card__screen">
           @if (p.kind === 'live') {
             @if (p.thumb) {
               <img [ngSrc]="p.thumb" fill [priority]="eager" sizes="(max-width: 560px) 100vw, (max-width: 1100px) 50vw, 33vw" [alt]="''" />
@@ -32,6 +34,7 @@
             }
             <span class="lock" aria-hidden="true"><app-icon name="lock" [size]="14" /></span>
           }
+          </span>
         </button>
 
         <div class="card__body">

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
-import { PROFILE, STACK } from '../content/content';
+import { PROFILE } from '../content/content';
 import { I18n, translate } from '../core/i18n';
 import { TranslatePipe, UiPipe } from '../core/i18n.pipes';
 import { Icon } from '../ui/icon';
@@ -25,27 +25,23 @@ import { Placeholder } from '../ui/placeholder';
         <p class="hero__tagline">{{ profile.tagline | t: lang() }}</p>
 
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#proyectos">
-            {{ 'heroSeeProjects' | ui: lang() }} <app-icon name="arrowRight" [size]="16" />
-          </a>
-          <a class="btn btn--ghost" href="#contacto">{{ 'heroContact' | ui: lang() }}</a>
+          <div class="hero__buttons">
+            <a class="btn btn--primary" href="#proyectos">
+              {{ 'heroSeeProjects' | ui: lang() }} <app-icon name="arrowRight" [size]="16" />
+            </a>
+            <a class="btn btn--ghost" href="#contacto">{{ 'heroContact' | ui: lang() }}</a>
+          </div>
           @if (profile.cv) {
-            <a class="btn btn--ghost" [href]="profile.cv" download>
+            <a class="cv" [href]="profile.cv" download>
               <app-icon name="download" [size]="16" /> {{ 'heroCv' | ui: lang() }}
             </a>
           } @else {
-            <span class="btn btn--ghost is-disabled" aria-disabled="true" [attr.title]="profile.cvPlannedName">
+            <span class="cv is-disabled" aria-disabled="true" [attr.title]="profile.cvPlannedName">
               <app-icon name="download" [size]="16" /> {{ 'heroCv' | ui: lang() }}
               <small class="mono soon">{{ 'soon' | ui: lang() }}</small>
             </span>
           }
         </div>
-
-        <ul class="hero__stack" aria-label="Stack">
-          @for (s of featured; track s.name) {
-            <li class="chip">{{ s.name }}</li>
-          }
-        </ul>
       </div>
 
       <div class="hero__visual">
@@ -73,7 +69,6 @@ export class Hero {
   private readonly i18n = inject(I18n);
   protected readonly lang = this.i18n.lang;
   protected readonly profile = PROFILE;
-  protected readonly featured = STACK.filter((s) => s.featured);
 
   /** El titular se teclea una sola vez; si cambia el idioma, aparece completo. */
   private readonly count = signal(0);

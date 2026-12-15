@@ -58,21 +58,21 @@ import { Pending } from '../ui/pending';
       justify-content: space-between;
       gap: 1rem;
       padding-block: 1.75rem;
-      font-size: 0.8rem;
+      font-size: 0.8125rem;
     }
     p { margin: 0; }
     .footer__links { display: flex; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
     .footer__end { display: flex; align-items: center; gap: 1rem; }
     .link-btn {
-      border: 0; background: none; padding: 0; font: inherit; font-size: 0.82rem;
+      border: 0; background: none; padding: 0; font: inherit; font-size: 0.8125rem;
       color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 0.25em;
     }
     .link-btn:hover { color: var(--text); }
-    .how__title { margin: 0 0 0.5rem; font: 700 1.5rem/1.2 var(--font-display); }
-    .how { display: grid; gap: 0.7rem; margin: 1.5rem 0; padding: 0; list-style: none; }
-    .how li { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--line); }
-    .how__k { color: var(--accent); font-size: 0.8rem; padding-top: 0.15rem; }
-    .how__foot { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; font-size: 0.82rem; }
+    .how__title { margin: 0 0 0.5rem; font: 600 1.5rem/1.2 var(--font-display); }
+    .how { display: grid; gap: 0.75rem; margin: 1.5rem 0; padding: 0; list-style: none; }
+    .how li { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
+    .how__k { color: var(--accent); font-size: 0.8125rem; padding-top: 0.125rem; }
+    .how__foot { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; font-size: 0.8125rem; }
     @media (max-width: 560px) { .how li { grid-template-columns: 1fr; gap: 0.25rem; } }
   `,
 })
