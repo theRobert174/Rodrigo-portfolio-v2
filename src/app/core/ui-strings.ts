@@ -82,10 +82,22 @@ export const UI = {
   formSend: b('Enviar mensaje', 'Send message'),
   formRequired: b('Este campo es obligatorio.', 'This field is required.'),
   formBadEmail: b('Escribe un correo válido.', 'Enter a valid email.'),
-  formShort: b('Cuéntame un poco más (mínimo 20 caracteres).', 'Tell me a bit more (at least 20 characters).'),
-  formOpened: b(
-    'Se abrió tu programa de correo con el mensaje listo para enviar.',
-    'Your email app opened with the message ready to send.',
+  formShort: b(
+    'Cuéntame un poco más (mínimo 20 caracteres).',
+    'Tell me a bit more (at least 20 characters).',
+  ),
+  formSending: b('Enviando…', 'Sending…'),
+  formSent: b(
+    '¡Gracias! Tu mensaje llegó, te respondo pronto.',
+    'Thanks! Your message arrived, I will get back to you soon.',
+  ),
+  formRateLimited: b(
+    'Enviaste varios mensajes seguidos. Espera un minuto e inténtalo de nuevo.',
+    'You sent several messages in a row. Wait a minute and try again.',
+  ),
+  formFailed: b(
+    'No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme directo al correo.',
+    'The message could not be sent. Try again or email me directly.',
   ),
   copy: b('Copiar correo', 'Copy email'),
   copied: b('Copiado', 'Copied'),

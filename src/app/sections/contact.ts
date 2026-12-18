@@ -1,6 +1,20 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { FieldTree, FormField, FormRoot, email, form, minLength, required } from '@angular/forms/signals';
+import {
+  FieldTree,
+  FormField,
+  FormRoot,
+  email,
+  form,
+  minLength,
+  required,
+} from '@angular/forms/signals';
 import { CONTACT } from '../content/content';
+import {
+  ContactError,
+  ContactMessage,
+  ContactReason,
+  ContactService,
+} from '../core/contact.service';
 import { I18n } from '../core/i18n';
 import { TranslatePipe, UiPipe } from '../core/i18n.pipes';
 import { UiKey } from '../core/ui-strings';
@@ -8,16 +22,7 @@ import { Icon, IconName } from '../ui/icon';
 import { Pending } from '../ui/pending';
 import { Reveal } from '../ui/reveal';
 
-type Reason = 'job' | 'project' | 'other';
-
-interface ContactMessage {
-  name: string;
-  email: string;
-  reason: Reason;
-  message: string;
-}
-
-const REASON_KEYS: Record<Reason, UiKey> = {
+const REASON_KEYS: Record<ContactReason, UiKey> = {
   job: 'formReasonJob',
   project: 'formReasonProject',
   other: 'formReasonOther',
@@ -48,10 +53,26 @@ function errorKey(field: FieldTree<string>): UiKey | null {
 })
 export class Contact {
   private readonly i18n = inject(I18n);
+  private readonly contactService = inject(ContactService);
   protected readonly lang = this.i18n.lang;
   protected readonly contact = CONTACT;
   protected readonly copied = signal(false);
-  protected readonly sent = signal(false);
+  /** Resultado del último envío: null mientras no se ha enviado nada. */
+  protected readonly status = signal<'sent' | ContactError | null>(null);
+
+  /** Mensaje de estado bajo el botón; se recalcula solo cuando cambia `status`. */
+  protected readonly statusKey = computed<UiKey | null>(() => {
+    switch (this.status()) {
+      case 'sent':
+        return 'formSent';
+      case 'rateLimited':
+        return 'formRateLimited';
+      case 'failed':
+        return 'formFailed';
+      default:
+        return null;
+    }
+  });
 
   protected readonly icons: Record<string, IconName> = {
     email: 'mail',
@@ -60,10 +81,18 @@ export class Contact {
     whatsapp: 'whatsapp',
   };
 
-  protected readonly reasons = (Object.keys(REASON_KEYS) as Reason[]).map((id) => ({ id, key: REASON_KEYS[id] }));
+  protected readonly reasons = (Object.keys(REASON_KEYS) as ContactReason[]).map((id) => ({
+    id,
+    key: REASON_KEYS[id],
+  }));
 
   /** Modelo del formulario (Signal Forms). */
-  private readonly model = signal<ContactMessage>({ name: '', email: '', reason: 'job', message: '' });
+  private readonly model = signal<ContactMessage>({
+    name: '',
+    email: '',
+    reason: 'job',
+    message: '',
+  });
 
   protected readonly contactForm = form(
     this.model,
@@ -78,7 +107,10 @@ export class Contact {
       name: 'contacto',
       submission: {
         action: async (f) => {
-          this.openMail(f().value());
+          this.status.set(null);
+          const error = await this.contactService.send(f().value());
+          this.status.set(error ?? 'sent');
+          if (!error) f().reset({ name: '', email: '', reason: 'job', message: '' });
           return undefined;
         },
       },
@@ -91,17 +123,6 @@ export class Contact {
     email: errorKey(this.contactForm.email),
     message: errorKey(this.contactForm.message),
   }));
-
-  /**
-   * Por ahora abre el programa de correo con el mensaje listo.
-   * Pendiente: conectar un servicio de formularios cuando se defina el correo destino y el hosting.
-   */
-  private openMail({ name, email, reason, message }: ContactMessage): void {
-    const subject = `[Portafolio] ${this.i18n.ui(REASON_KEYS[reason])} — ${name}`;
-    const body = `${message}\n\n— ${name} <${email}>`;
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    this.sent.set(true);
-  }
 
   protected async copyEmail(): Promise<void> {
     try {

@@ -7,21 +7,36 @@
   <div class="contact">
     <div class="contact__intro" appReveal>
       <p class="contact__invite">{{ contact.invite | t: lang() }}</p>
-      <p class="contact__time mono"><span class="dot" aria-hidden="true"></span>{{ contact.responseTime | t: lang() }}</p>
+      <p class="contact__time mono">
+        <span class="dot" aria-hidden="true"></span>{{ contact.responseTime | t: lang() }}
+      </p>
 
       <div class="email">
         <a class="email__link" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
-        <button type="button" class="icon-btn" (click)="copyEmail()" [attr.aria-label]="(copied() ? 'copied' : 'copy') | ui: lang()">
+        <button
+          type="button"
+          class="icon-btn"
+          (click)="copyEmail()"
+          [attr.aria-label]="(copied() ? 'copied' : 'copy') | ui: lang()"
+        >
           <app-icon [name]="copied() ? 'check' : 'copy'" [size]="16" />
         </button>
-        <span class="sr-only" aria-live="polite">{{ copied() ? ('copied' | ui: lang()) : '' }}</span>
+        <span class="sr-only" aria-live="polite">{{
+          copied() ? ('copied' | ui: lang()) : ''
+        }}</span>
       </div>
 
       <ul class="links">
         @for (l of contact.links; track l.kind) {
           @if (l.kind !== 'email') {
             <li>
-              <a class="link" [href]="l.href" target="_blank" rel="noopener" [class.is-pending]="l.pending?.length">
+              <a
+                class="link"
+                [href]="l.href"
+                target="_blank"
+                rel="noopener"
+                [class.is-pending]="l.pending?.length"
+              >
                 <app-icon [name]="icons[l.kind]" [size]="18" />
                 <span>{{ l.label }}</span>
               </a>
@@ -36,14 +51,28 @@
       <div class="field-row">
         <div class="field">
           <label for="f-name">{{ 'formName' | ui: lang() }}</label>
-          <input id="f-name" type="text" [formField]="contactForm.name" autocomplete="name" [attr.aria-invalid]="!!errors().name" aria-describedby="e-name" />
+          <input
+            id="f-name"
+            type="text"
+            [formField]="contactForm.name"
+            autocomplete="name"
+            [attr.aria-invalid]="!!errors().name"
+            aria-describedby="e-name"
+          />
           @if (errors().name; as key) {
             <small id="e-name" class="error">{{ key | ui: lang() }}</small>
           }
         </div>
         <div class="field">
           <label for="f-email">{{ 'formEmail' | ui: lang() }}</label>
-          <input id="f-email" type="email" [formField]="contactForm.email" autocomplete="email" [attr.aria-invalid]="!!errors().email" aria-describedby="e-email" />
+          <input
+            id="f-email"
+            type="email"
+            [formField]="contactForm.email"
+            autocomplete="email"
+            [attr.aria-invalid]="!!errors().email"
+            aria-describedby="e-email"
+          />
           @if (errors().email; as key) {
             <small id="e-email" class="error">{{ key | ui: lang() }}</small>
           }
@@ -64,19 +93,34 @@
 
       <div class="field">
         <label for="f-msg">{{ 'formMessage' | ui: lang() }}</label>
-        <textarea id="f-msg" rows="5" [formField]="contactForm.message" [attr.aria-invalid]="!!errors().message" aria-describedby="e-msg"></textarea>
+        <textarea
+          id="f-msg"
+          rows="5"
+          [formField]="contactForm.message"
+          [attr.aria-invalid]="!!errors().message"
+          aria-describedby="e-msg"
+        ></textarea>
         @if (errors().message; as key) {
           <small id="e-msg" class="error">{{ key | ui: lang() }}</small>
         }
       </div>
 
       <div class="form__foot">
-        <button type="submit" class="btn btn--primary">{{ 'formSend' | ui: lang() }} <app-icon name="arrowRight" [size]="16" /></button>
-        <app-pending [items]="['Servicio de envío del formulario (correo destino y hosting)']" />
+        <button type="submit" class="btn btn--primary" [disabled]="contactForm().submitting()">
+          {{ (contactForm().submitting() ? 'formSending' : 'formSend') | ui: lang() }}
+          <app-icon name="arrowRight" [size]="16" />
+        </button>
       </div>
-      @if (sent()) {
-        <p class="ok" role="status">{{ 'formOpened' | ui: lang() }}</p>
-      }
+      <p
+        class="status"
+        [class.ok]="status() === 'sent'"
+        [class.error]="status() === 'rateLimited' || status() === 'failed'"
+        role="status"
+      >
+        @if (statusKey(); as key) {
+          {{ key | ui: lang() }}
+        }
+      </p>
     </form>
   </div>
 </section>

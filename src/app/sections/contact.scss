@@ -19,7 +19,12 @@
   font-size: 0.8125rem;
   color: var(--muted);
 
-  .dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--mint); }
+  .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--mint);
+  }
 }
 
 .email {
@@ -38,7 +43,9 @@
   text-decoration-thickness: 2px;
   word-break: break-all;
 
-  &:hover { color: var(--accent); }
+  &:hover {
+    color: var(--accent);
+  }
 }
 
 .links {
@@ -48,7 +55,11 @@
   padding: 0;
   list-style: none;
 
-  li { display: flex; align-items: center; gap: 0.75rem; }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
 }
 
 .link {
@@ -59,8 +70,12 @@
   text-decoration: none;
   padding: 0.25rem 0;
 
-  &:hover { color: var(--accent); }
-  &.is-pending { color: var(--muted); }
+  &:hover {
+    color: var(--accent);
+  }
+  &.is-pending {
+    color: var(--muted);
+  }
 }
 
 .form {
@@ -72,7 +87,11 @@
   background: var(--surface);
 }
 
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
 
 .field {
   display: grid;
@@ -82,15 +101,20 @@
   border: 0;
   min-width: 0;
 
-  > label, legend {
+  > label,
+  legend {
     padding: 0;
     font: 0.8125rem/1 var(--font-body);
     color: var(--muted);
   }
 
-  legend { margin-bottom: 0.5rem; }
+  legend {
+    margin-bottom: 0.5rem;
+  }
 
-  input[type='text'], input[type='email'], textarea {
+  input[type='text'],
+  input[type='email'],
+  textarea {
     width: 100%;
     padding: 0.75rem 0.875rem;
     border: 1px solid var(--line);
@@ -98,21 +122,41 @@
     background: var(--bg);
     color: var(--text);
     font: inherit;
-    transition: border-color var(--t-fast), box-shadow var(--t-fast);
+    transition:
+      border-color var(--t-fast),
+      box-shadow var(--t-fast);
 
-    &:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent); }
-    &[aria-invalid='true'] { border-color: var(--accent); }
+    &:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent);
+    }
+    &[aria-invalid='true'] {
+      border-color: var(--accent);
+    }
   }
 
-  textarea { resize: vertical; min-height: 8rem; }
+  textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
 }
 
-.reasons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
 
 .reason {
   position: relative;
 
-  input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
 
   span {
     display: inline-block;
@@ -121,23 +165,53 @@
     border-radius: var(--radius-sm);
     font-size: 0.875rem;
     color: var(--muted);
-    transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+    transition:
+      background var(--t-fast),
+      color var(--t-fast),
+      border-color var(--t-fast);
   }
 
-  input:checked + span { background: var(--text); color: var(--bg); border-color: var(--text); }
-  input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  input:checked + span {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+  input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 }
 
-.error { color: var(--accent); font-size: 0.8125rem; }
+.error {
+  color: var(--accent);
+  font-size: 0.8125rem;
+}
 
-.form__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.form__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
 
-.ok { margin: 0; color: var(--mint); font-size: 0.875rem; }
+.status {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 0.875rem;
+}
+.status.ok {
+  color: var(--mint);
+}
 
 @media (max-width: 900px) {
-  .contact { grid-template-columns: 1fr; }
+  .contact {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 520px) {
-  .field-row { grid-template-columns: 1fr; }
+  .field-row {
+    grid-template-columns: 1fr;
+  }
 }
