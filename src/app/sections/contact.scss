@@ -95,6 +95,8 @@
 
 .field {
   display: grid;
+  /* Sin esto, el campo sin error se estira a la altura del que sí lo tiene y se desalinea. */
+  align-content: start;
   gap: 0.5rem;
   margin: 0;
   padding: 0;

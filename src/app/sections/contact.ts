@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  linkedSignal,
+  signal,
+} from '@angular/core';
 import {
   FieldTree,
   FormField,
@@ -57,8 +64,6 @@ export class Contact {
   protected readonly lang = this.i18n.lang;
   protected readonly contact = CONTACT;
   protected readonly copied = signal(false);
-  /** Resultado del último envío: null mientras no se ha enviado nada. */
-  protected readonly status = signal<'sent' | ContactError | null>(null);
 
   /** Mensaje de estado bajo el botón; se recalcula solo cuando cambia `status`. */
   protected readonly statusKey = computed<UiKey | null>(() => {
@@ -94,6 +99,15 @@ export class Contact {
     message: '',
   });
 
+  /**
+   * Resultado del último envío: null mientras no se ha enviado nada.
+   * Vuelve a null en cuanto cambia cualquier campo, así no queda un "enviado" viejo.
+   */
+  protected readonly status = linkedSignal<ContactMessage, 'sent' | ContactError | null>({
+    source: this.model,
+    computation: () => null,
+  });
+
   protected readonly contactForm = form(
     this.model,
     (f) => {
@@ -107,10 +121,9 @@ export class Contact {
       name: 'contacto',
       submission: {
         action: async (f) => {
-          this.status.set(null);
           const error = await this.contactService.send(f().value());
-          this.status.set(error ?? 'sent');
           if (!error) f().reset({ name: '', email: '', reason: 'job', message: '' });
+          this.status.set(error ?? 'sent');
           return undefined;
         },
       },
