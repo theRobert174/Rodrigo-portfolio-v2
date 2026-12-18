@@ -6,11 +6,10 @@ import { I18n } from '../core/i18n';
 import { UiPipe } from '../core/i18n.pipes';
 import { Icon, IconName } from '../ui/icon';
 import { Modal } from '../ui/modal';
-import { Pending } from '../ui/pending';
 
 @Component({
   selector: 'app-footer',
-  imports: [UiPipe, Icon, Modal, Pending],
+  imports: [UiPipe, Icon, Modal],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <footer class="footer">
@@ -42,10 +41,6 @@ import { Pending } from '../ui/pending';
             <li><span class="mono how__k">{{ item[0] }}</span><span>{{ item[1] }}</span></li>
           }
         </ul>
-        <div class="how__foot">
-          <span class="mono muted">{{ 'howLighthouse' | ui: lang() }}: —</span>
-          <app-pending [items]="['Puntuación de Lighthouse (después de publicar)', 'Enlace al repositorio']" />
-        </div>
       </app-modal>
     }
   `,
@@ -72,7 +67,6 @@ import { Pending } from '../ui/pending';
     .how { display: grid; gap: 0.75rem; margin: 1.5rem 0; padding: 0; list-style: none; }
     .how li { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
     .how__k { color: var(--accent); font-size: 0.8125rem; padding-top: 0.125rem; }
-    .how__foot { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; font-size: 0.8125rem; }
     @media (max-width: 560px) { .how li { grid-template-columns: 1fr; gap: 0.25rem; } }
   `,
 })
