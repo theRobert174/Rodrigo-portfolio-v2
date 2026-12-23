@@ -9,7 +9,7 @@ export class ThemeService {
 
   /** Oscuro por defecto; el script de index.html aplica el tema guardado antes de pintar. */
   readonly theme = signal<Theme>(
-    this.doc.documentElement.dataset['theme'] === 'light' ? 'light' : 'dark',
+    this.doc.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
   );
 
   toggle(): void {

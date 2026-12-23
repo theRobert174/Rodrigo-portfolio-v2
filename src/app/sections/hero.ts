@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { PROFILE } from '../content/content';
-import { I18n, translate } from '../core/i18n';
+import { I18n, LANG_PATH, translate } from '../core/i18n';
 import { TranslatePipe, UiPipe } from '../core/i18n.pipes';
 import { Icon } from '../ui/icon';
 import { Pending } from '../ui/pending';
@@ -19,17 +19,18 @@ import { Placeholder } from '../ui/placeholder';
           {{ profile.availability | t: lang() }} · {{ profile.modality | t: lang() }}
         </p>
         <h1 id="hero-name" class="hero__name">{{ profile.name }}</h1>
-        <p class="hero__headline" [attr.aria-label]="profile.headline | t: lang()">
+        <p class="hero__headline">
+            <span class="sr-only">{{ profile.headline | t: lang() }}</span>
           <span aria-hidden="true">{{ typed() }}</span><span class="caret" [class.is-done]="done()" aria-hidden="true"></span>
         </p>
         <p class="hero__tagline">{{ profile.tagline | t: lang() }}</p>
 
         <div class="hero__actions">
           <div class="hero__buttons">
-            <a class="btn btn--primary" href="#proyectos">
+            <a class="btn btn--primary" [href]="langPath[lang()] + '#proyectos'">
               {{ 'heroSeeProjects' | ui: lang() }} <app-icon name="arrowRight" [size]="16" />
             </a>
-            <a class="btn btn--ghost" href="#contacto">{{ 'heroContact' | ui: lang() }}</a>
+            <a class="btn btn--ghost" [href]="langPath[lang()] + '#contacto'">{{ 'heroContact' | ui: lang() }}</a>
           </div>
           @if (profile.cv) {
             <a class="cv" [href]="profile.cv" download>
@@ -69,6 +70,7 @@ export class Hero {
   private readonly i18n = inject(I18n);
   protected readonly lang = this.i18n.lang;
   protected readonly profile = PROFILE;
+  protected readonly langPath = LANG_PATH;
 
   /** El titular se teclea una sola vez; si cambia el idioma, aparece completo. */
   private readonly count = signal(0);

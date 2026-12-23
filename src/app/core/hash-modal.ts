@@ -6,20 +6,26 @@ import { DOCUMENT, inject } from '@angular/core';
  */
 export function hashModal(prefix: string, section: string) {
   const doc = inject(DOCUMENT);
-  const loc = doc.defaultView!.location;
-  const hist = doc.defaultView!.history;
+  const win = doc.defaultView;
+
+  /* La ruta va explícita: con <base href="/">, un '#x' suelto llevaría de /en/ a la portada en español. */
+  const replace = (hash: string) => win?.history.replaceState(null, '', win.location.pathname + hash);
 
   return {
+    /** La URL apunta a la sección o a uno de sus modales. */
+    inSection(): boolean {
+      return this.initial() !== null || win?.location?.hash === `#${section}`;
+    },
     /** Devuelve el slug si la URL actual apunta a un modal de este tipo. */
     initial(): string | null {
-      const hash = decodeURIComponent(loc.hash.slice(1));
+      const hash = decodeURIComponent((win?.location?.hash ?? '').slice(1));
       return hash.startsWith(prefix) ? hash.slice(prefix.length) : null;
     },
     opened(slug: string): void {
-      hist.replaceState(null, '', `#${prefix}${slug}`);
+      replace(`#${prefix}${slug}`);
     },
     closed(): void {
-      hist.replaceState(null, '', `#${section}`);
+      replace(`#${section}`);
     },
   };
 }

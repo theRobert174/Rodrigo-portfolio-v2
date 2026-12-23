@@ -47,7 +47,7 @@ export class Projects {
    * Si la página se abre directo en Proyectos (#proyectos o #proyecto-…), sus imágenes
    * son lo primero que se ve (LCP) y se cargan con prioridad. Si no, se cargan en diferido.
    */
-  protected readonly eager = this.hash.initial() !== null || location.hash === '#proyectos';
+  protected readonly eager = this.hash.inSection();
 
   constructor() {
     afterNextRender(() => {

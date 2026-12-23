@@ -1,5 +1,6 @@
 import { EmailMessage } from 'cloudflare:email';
 import { handleContact } from './contact.js';
+import { oldPathTarget } from './old-paths.js';
 
 // Solo pasan por aquí /api/* y las rutas del sitio anterior (ver run_worker_first
 // en wrangler.jsonc); el resto lo sirve Cloudflare directo desde los assets.
@@ -16,10 +17,8 @@ export default {
       return Response.json({ error: 'not_found' }, { status: 404 });
     }
 
-    // El portafolio anterior vivía en /es/ y /en/: mandamos esos enlaces viejos a la portada.
-    if (/^\/(es|en)(\/|$)/.test(url.pathname)) {
-      return Response.redirect(new URL('/', url), 301);
-    }
+    const moved = oldPathTarget(url.pathname);
+    if (moved) return Response.redirect(new URL(moved, url), 301);
 
     return env.ASSETS.fetch(request);
   },

@@ -1,6 +1,6 @@
 # Portafolio · Rodrigo Martinez
 
-Sitio de una sola página en Angular 22 (standalone, signals, sin Zone.js), bilingüe ES/EN y con modo oscuro por defecto.
+Sitio de una sola página en Angular 22 (standalone, signals, sin Zone.js), prerenderizado, bilingüe (español en `/`, inglés en `/en/`) y con modo oscuro por defecto.
 
 ## Comandos
 
@@ -16,6 +16,16 @@ pnpm build         # salida en dist/portfolio/browser
 - **Textos fijos de la interfaz** (botones, títulos): `src/app/core/ui-strings.ts`.
 - **Colores y tipografías** (estilo "Señal"): variables al inicio de `src/styles.scss`.
 - **Imágenes**: ponlas en `public/` y escribe la ruta en `content.ts` (`photo`, `thumb`, `shots[].src`, `image`, `cv`).
+
+## Buscadores y vista previa al compartir
+
+- **Título, descripción, URL canónica, imagen y datos estructurados** por idioma: `src/app/core/seo.ts`.
+- **Imágenes al compartir** (1200 × 630): `public/og/es.png` y `public/og/en.png`.
+- **Mapa del sitio y robots**: `public/sitemap.xml` y `public/robots.txt`.
+- **Página de error 404**: `public/404.html`.
+- **Redirecciones del portafolio anterior**: `cloudflare/old-paths.js`.
+- Un enlace a una sección debe llevar la ruta del idioma (`/en/#proyectos`): con `<base href="/">`, `#proyectos` solo llevaría a la portada en español.
+- Todo lo que está en `public/` se publica. Las capturas originales viven en `originales-confidenciales/`, fuera de git.
 
 ## Antes de publicar
 

@@ -33,18 +33,9 @@ export type IconName = keyof typeof PATHS;
 @Component({
   selector: 'app-icon',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { 'aria-hidden': 'true', class: 'icon' },
-  template: `<svg
-    viewBox="0 0 24 24"
-    [attr.width]="size()"
-    [attr.height]="size()"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.75"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    [innerHTML]="svg()"
-  ></svg>`,
+  /* El <svg> va completo en innerHTML del host: el DOM del prerender no admite innerHTML dentro de un <svg>. */
+  host: { 'aria-hidden': 'true', class: 'icon', '[innerHTML]': 'svg()' },
+  template: '',
   styles: `
     :host { display: inline-flex; flex: none; }
   `,
@@ -54,5 +45,9 @@ export class Icon {
   readonly name = input.required<IconName>();
   readonly size = input(18);
   /* Los trazos son constantes de este archivo, no entrada del usuario. */
-  protected readonly svg = computed(() => this.sanitizer.bypassSecurityTrustHtml(PATHS[this.name()]));
+  protected readonly svg = computed(() =>
+    this.sanitizer.bypassSecurityTrustHtml(
+      `<svg viewBox="0 0 24 24" width="${this.size()}" height="${this.size()}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${PATHS[this.name()]}</svg>`,
+    ),
+  );
 }

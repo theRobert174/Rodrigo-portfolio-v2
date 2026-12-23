@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Página no encontrada · Rodrigo Martinez</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch (e) {}
+    </script>
+    <style>
+      :root { --bg: #0d1017; --text: #eceae6; --muted: #9ba1ad; --accent: #ff5a5f; --ink: #0d1017; --line: #272d39; }
+      [data-theme='light'] { --bg: #f7f6f3; --text: #15181e; --muted: #5b616c; --accent: #d93a43; --ink: #fff; --line: #e3e0d9; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 1.5rem; background: var(--bg); color: var(--text); font: 400 1rem/1.6 system-ui, sans-serif; }
+      main { max-width: 34rem; }
+      .code { margin: 0; color: var(--accent); font: 500 1rem ui-monospace, monospace; }
+      h1 { margin: 0.5rem 0 0; font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.15; }
+      p { color: var(--muted); }
+      nav { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+      a { padding: 0.65rem 1.1rem; border: 1px solid var(--line); border-radius: 0.5rem; color: var(--text); text-decoration: none; font-weight: 500; }
+      a:first-child { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+      a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="code">404</p>
+      <h1>Esta página no existe</h1>
+      <p>El enlace puede estar mal escrito o ser de una versión anterior del sitio.</p>
+      <p lang="en">This page doesn’t exist. The link may be mistyped or from an older version of the site.</p>
+      <nav>
+        <a href="/">Ir al inicio</a>
+        <a href="/en/" lang="en" hreflang="en">Go to the home page</a>
+      </nav>
+    </main>
+  </body>
+</html>

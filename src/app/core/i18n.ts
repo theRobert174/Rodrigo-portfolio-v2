@@ -1,57 +1,48 @@
-import { DOCUMENT, Service, effect, inject, signal } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { DOCUMENT, PlatformLocation } from '@angular/common';
+import { Service, inject, signal } from '@angular/core';
 import { L, Lang } from '../content/types';
-import { PROFILE } from '../content/content';
 import { UI, UiKey } from './ui-strings';
 
 const STORAGE_KEY = 'lang';
 
-/** Español si el navegador está en español; inglés en cualquier otro caso. */
-function initialLang(): Lang {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'es' || saved === 'en') return saved;
-  } catch {
-    /* almacenamiento bloqueado */
-  }
-  const langs = navigator.languages?.length ? navigator.languages : [navigator.language];
-  return langs.some((l) => l?.toLowerCase().startsWith('es')) ? 'es' : 'en';
-}
+/** Cada idioma tiene su propia dirección, para que los buscadores puedan mostrar ambas. */
+export const LANG_PATH: Record<Lang, string> = { es: '/', en: '/en/' };
 
 /**
- * Estado del idioma. Las plantillas no llaman a este servicio para traducir:
- * usan los pipes puros de `i18n.pipes.ts` con `lang()` como argumento, así cada
- * texto se recalcula solo cuando cambia el idioma o el valor.
+ * Estado del idioma. El idioma sale de la dirección: español en `/`, inglés en `/en/`.
+ * Las plantillas no llaman a este servicio para traducir: usan los pipes puros de
+ * `i18n.pipes.ts` con `lang()` como argumento, así cada texto se recalcula solo
+ * cuando cambia el idioma o el valor.
  */
 @Service()
 export class I18n {
   private readonly doc = inject(DOCUMENT);
-  private readonly title = inject(Title);
-  private readonly meta = inject(Meta);
 
-  readonly lang = signal<Lang>(initialLang());
-
-  constructor() {
-    effect(() => {
-      const lang = this.lang();
-      const title = `${PROFILE.name} · ${PROFILE.headline[lang]}`;
-      this.doc.documentElement.lang = lang;
-      this.title.setTitle(title);
-      this.meta.updateTag({ name: 'description', content: UI.metaDescription[lang] });
-      this.meta.updateTag({ property: 'og:title', content: title });
-      this.meta.updateTag({ property: 'og:description', content: UI.metaDescription[lang] });
-      this.meta.updateTag({ property: 'og:locale', content: lang === 'es' ? 'es_MX' : 'en_US' });
-    });
-  }
+  readonly lang = signal<Lang>(
+    /^\/en(\/|$)/.test(inject(PlatformLocation).pathname) ? 'en' : 'es',
+  );
 
   /** Para código TypeScript (no plantillas): texto fijo de la interfaz en el idioma actual. */
   ui(key: UiKey): string {
     return UI[key][this.lang()];
   }
 
-  toggle(): void {
-    const next: Lang = this.lang() === 'es' ? 'en' : 'es';
+  /** Idioma al que lleva el botón de cambio. */
+  other(): Lang {
+    return this.lang() === 'es' ? 'en' : 'es';
+  }
+
+  /**
+   * Cambia el idioma sin recargar. El botón es un enlace real a la otra dirección, así
+   * los buscadores lo siguen y abrirlo en otra pestaña funciona.
+   */
+  toggle(event: MouseEvent): void {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const next = this.other();
     this.lang.set(next);
+    const { history, location } = this.doc.defaultView!;
+    history.replaceState(null, '', LANG_PATH[next] + location.hash);
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, afterNextRender, computed, inject, 
 import { VERSION } from '@angular/core';
 import { CONTACT, PROFILE } from '../content/content';
 import { hashModal } from '../core/hash-modal';
-import { I18n } from '../core/i18n';
+import { I18n, LANG_PATH } from '../core/i18n';
 import { UiPipe } from '../core/i18n.pipes';
 import { Icon, IconName } from '../ui/icon';
 import { Modal } from '../ui/modal';
@@ -26,8 +26,8 @@ import { Modal } from '../ui/modal';
         </ul>
         <div class="footer__end">
           <button type="button" class="link-btn" (click)="openHow()">{{ 'footerHow' | ui: lang() }}</button>
-          <button type="button" class="link-btn" (click)="i18n.toggle()">{{ lang() === 'es' ? 'English' : 'Español' }}</button>
-          <a class="icon-btn" href="#inicio" [attr.aria-label]="'footerTop' | ui: lang()"><app-icon name="arrowUp" /></a>
+          <a class="link-btn" [href]="langPath[i18n.other()]" [attr.hreflang]="i18n.other()" (click)="i18n.toggle($event)">{{ lang() === 'es' ? 'English' : 'Español' }}</a>
+          <a class="icon-btn" [href]="langPath[lang()] + '#inicio'" [attr.aria-label]="'footerTop' | ui: lang()"><app-icon name="arrowUp" /></a>
         </div>
       </div>
     </footer>
@@ -73,6 +73,7 @@ import { Modal } from '../ui/modal';
 export class Footer {
   protected readonly i18n = inject(I18n);
   protected readonly lang = this.i18n.lang;
+  protected readonly langPath = LANG_PATH;
   protected readonly year = new Date().getFullYear();
   protected readonly name = PROFILE.name;
   protected readonly ngVersion = `${VERSION.major}`;
@@ -87,7 +88,8 @@ export class Footer {
     return [
       ['Angular ' + VERSION.full, es ? 'Componentes standalone, signals y sin Zone.js.' : 'Standalone components, signals and no Zone.js.'],
       ['@defer', es ? 'Los modales se cargan solo cuando se abren.' : 'Modals load only when opened.'],
-      ['i18n', es ? 'ES/EN con pipes puros y sin librerías; el idioma inicial sale del navegador.' : 'ES/EN with pure pipes and no libraries; the initial language comes from the browser.'],
+      ['i18n', es ? 'ES/EN con pipes puros y sin librerías; cada idioma tiene su propia dirección.' : 'ES/EN with pure pipes and no libraries; each language has its own address.'],
+      ['Prerender', es ? 'El HTML llega con el contenido completo; Angular lo hidrata después.' : 'The HTML arrives with all its content; Angular hydrates it afterwards.'],
       ['Signal Forms', es ? 'El formulario de contacto usa la API de formularios con signals.' : 'The contact form uses the signal-based forms API.'],
       [es ? 'Contenido' : 'Content', es ? 'Un solo archivo tipado; cambiar un texto no toca componentes.' : 'One typed file; changing copy never touches components.'],
       ['UI', es ? 'Sin librería de componentes: <dialog> nativo, CSS propio, modo claro y oscuro.' : 'No component library: native <dialog>, hand-written CSS, light and dark mode.'],
